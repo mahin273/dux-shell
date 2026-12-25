@@ -546,6 +546,34 @@ Item {
                 barContent: topBarContent
                 sectionAvailablePrimarySize: topBarContent.fitToWidgets ? topBarContent.fittedAvailableSize : Math.max(1, hRightSection.x > 0 ? hRightSection.x - (hLeftSection.x + hLeftSection.width) : parent.width / 3)
             }
+
+            Rectangle {
+                readonly property string divStyle: topBarContent.barConfig?.sectionDividerStyle ?? "none"
+                readonly property real startEdge: hLeftSection.x + hLeftSection.width
+                readonly property real endEdge: hCenterSection.implicitWidth > 0 ? hCenterSection.x + (hCenterSection.width - hCenterSection.implicitWidth) / 2 : hRightSection.x
+                visible: divStyle !== "none" && !topBarContent.fitToWidgets && hLeftSection.implicitWidth > 0 && (hCenterSection.implicitWidth > 0 || hRightSection.implicitWidth > 0) && endEdge - startEdge > BarMetrics.pillDotSize * 2
+                width: divStyle === "dot" ? BarMetrics.pillDotSize : Theme.dividerWidth
+                height: divStyle === "dot" ? BarMetrics.pillDotSize : Math.round(barWindow.widgetThickness * 0.55)
+                radius: divStyle === "dot" ? width / 2 : width / 2
+                color: Theme.withAlpha(Theme.surfaceText, 0.28)
+                x: startEdge + (endEdge - startEdge - width) / 2
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: topBarContent.sectionCrossOffset
+            }
+
+            Rectangle {
+                readonly property string divStyle: topBarContent.barConfig?.sectionDividerStyle ?? "none"
+                readonly property real startEdge: hCenterSection.x + (hCenterSection.width + hCenterSection.implicitWidth) / 2
+                readonly property real endEdge: hRightSection.x
+                visible: divStyle !== "none" && !topBarContent.fitToWidgets && hCenterSection.implicitWidth > 0 && hRightSection.implicitWidth > 0 && endEdge - startEdge > BarMetrics.pillDotSize * 2
+                width: divStyle === "dot" ? BarMetrics.pillDotSize : Theme.dividerWidth
+                height: divStyle === "dot" ? BarMetrics.pillDotSize : Math.round(barWindow.widgetThickness * 0.55)
+                radius: divStyle === "dot" ? width / 2 : width / 2
+                color: Theme.withAlpha(Theme.surfaceText, 0.28)
+                x: startEdge + (endEdge - startEdge - width) / 2
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: topBarContent.sectionCrossOffset
+            }
         }
 
         Item {
@@ -606,6 +634,34 @@ Item {
                 axis: barWindow.axis
                 barContent: topBarContent
                 sectionAvailablePrimarySize: topBarContent.fitToWidgets ? topBarContent.fittedAvailableSize : Math.max(1, vCenterSection.y > 0 ? parent.height - (vCenterSection.y + vCenterSection.height) : parent.height / 3)
+            }
+
+            Rectangle {
+                readonly property string divStyle: topBarContent.barConfig?.sectionDividerStyle ?? "none"
+                readonly property real startEdge: vLeftSection.y + vLeftSection.height
+                readonly property real endEdge: vCenterSection.implicitHeight > 0 ? vCenterSection.y + (vCenterSection.height - vCenterSection.implicitHeight) / 2 : vRightSection.y
+                visible: divStyle !== "none" && !topBarContent.fitToWidgets && vLeftSection.implicitHeight > 0 && (vCenterSection.implicitHeight > 0 || vRightSection.implicitHeight > 0) && endEdge - startEdge > BarMetrics.pillDotSize * 2
+                width: divStyle === "dot" ? BarMetrics.pillDotSize : Math.round(barWindow.widgetThickness * 0.55)
+                height: divStyle === "dot" ? BarMetrics.pillDotSize : Theme.dividerWidth
+                radius: divStyle === "dot" ? height / 2 : height / 2
+                color: Theme.withAlpha(Theme.surfaceText, 0.28)
+                y: startEdge + (endEdge - startEdge - height) / 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.horizontalCenterOffset: topBarContent.sectionCrossOffset
+            }
+
+            Rectangle {
+                readonly property string divStyle: topBarContent.barConfig?.sectionDividerStyle ?? "none"
+                readonly property real startEdge: vCenterSection.y + (vCenterSection.height + vCenterSection.implicitHeight) / 2
+                readonly property real endEdge: vRightSection.y
+                visible: divStyle !== "none" && !topBarContent.fitToWidgets && vCenterSection.implicitHeight > 0 && vRightSection.implicitHeight > 0 && endEdge - startEdge > BarMetrics.pillDotSize * 2
+                width: divStyle === "dot" ? BarMetrics.pillDotSize : Math.round(barWindow.widgetThickness * 0.55)
+                height: divStyle === "dot" ? BarMetrics.pillDotSize : Theme.dividerWidth
+                radius: divStyle === "dot" ? height / 2 : height / 2
+                color: Theme.withAlpha(Theme.surfaceText, 0.28)
+                y: startEdge + (endEdge - startEdge - height) / 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.horizontalCenterOffset: topBarContent.sectionCrossOffset
             }
         }
     }

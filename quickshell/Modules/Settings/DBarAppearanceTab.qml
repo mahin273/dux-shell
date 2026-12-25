@@ -764,6 +764,43 @@ Item {
                         })
                 }
 
+                SettingsToggleSliderRow {
+                    settingKey: "barWidgetCornerRadius"
+                    tags: ["widget", "pill", "corner", "radius", "rounded", "square", "override"]
+                    resetStore: bar
+                    valueKeys: ["widgetCornerRadius"]
+                    enabled: root.widgetBackgroundEnabled
+                    text: I18n.tr("Override pill radius")
+                    sliderText: I18n.tr("Radius", "corner radius slider label")
+                    checked: (bar.selectedBarConfig?.widgetCornerRadius ?? -1) >= 0
+                    value: (bar.selectedBarConfig?.widgetCornerRadius ?? -1) >= 0 ? bar.selectedBarConfig.widgetCornerRadius : Math.round(Theme.cornerRadiusM)
+                    minimum: 0
+                    maximum: 32
+                    unit: "px"
+                    onToggled: checked => SettingsData.updateBarConfig(bar.selectedBarId, {
+                            widgetCornerRadius: checked ? Math.round(Theme.cornerRadiusM) : -1
+                        })
+                    onSliderDragFinished: finalValue => SettingsData.updateBarConfig(bar.selectedBarId, {
+                            widgetCornerRadius: finalValue
+                        })
+                }
+
+                SettingsButtonGroupRow {
+                    settingKey: "barSectionDividers"
+                    tags: ["bar", "section", "divider", "separator", "line", "dot"]
+                    visible: !bar.selectedBarIsIsland
+                    resetStore: bar
+                    resetKeys: ["sectionDividerStyle"]
+                    text: I18n.tr("Section dividers")
+                    model: [I18n.tr("None"), I18n.tr("Line"), I18n.tr("Dot")]
+                    values: ["none", "line", "dot"]
+                    value: bar.selectedBarConfig?.sectionDividerStyle ?? "none"
+                    fallbackValue: "none"
+                    onValueSelected: value => SettingsData.updateBarConfig(bar.selectedBarId, {
+                            sectionDividerStyle: value
+                        })
+                }
+
                 SettingsToggleRow {
                     settingKey: "barMaximizeWidgetIcons"
                     tags: ["maximize", "icons", "stretch"]

@@ -1969,6 +1969,8 @@ var LOCAL_SPEC = {
                 maximizeWidgetIcons: false,
                 maximizeWidgetText: false,
                 widgetPadding: 8,
+                widgetCornerRadius: -1,
+                sectionDividerStyle: "none",
                 batteryColorMode: "lowcharging",
                 gothCornersEnabled: false,
                 gothCornerRadiusOverride: false,

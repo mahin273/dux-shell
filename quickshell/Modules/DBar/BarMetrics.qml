@@ -29,7 +29,9 @@ Singleton {
     readonly property var elevationLevel: Theme.elevationLevel2
     readonly property real hiddenWidgetOpacity: Theme.onSurface_38.a
 
-    function pillRadius(thickness, style) {
+    function pillRadius(thickness, style, radiusOverride = -1) {
+        if (radiusOverride >= 0)
+            return Math.min(radiusOverride, thickness / 2);
         if (style === "flat")
             return Math.min(segmentInnerRadius, thickness / 2);
         if (thickness < compactPillThickness)
@@ -37,8 +39,8 @@ Singleton {
         return Theme.pillControls ? Theme.fullRadius(thickness, thickness) : Math.min(Theme.cornerRadiusL, thickness / 2);
     }
 
-    function cornerRadius(thickness, style, joined, pressProgress) {
-        const resting = joined ? Math.min(segmentInnerRadius, thickness / 2) : pillRadius(thickness, style);
+    function cornerRadius(thickness, style, joined, pressProgress, radiusOverride = -1) {
+        const resting = joined ? Math.min(segmentInnerRadius, thickness / 2) : pillRadius(thickness, style, radiusOverride);
         if (!Theme.shapeMorph)
             return resting;
         const pressed = Math.min(resting, joined || style === "flat" ? segmentPressedInnerRadius : pressedRadius);
