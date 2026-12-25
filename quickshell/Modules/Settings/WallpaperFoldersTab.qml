@@ -1032,6 +1032,139 @@ Item {
                     onSliderDragFinished: v => SessionData.setWallpaperTransitionDuration(v)
                 }
 
+                SettingsDropdownRow {
+                    tab: "wallpaper"
+                    tags: ["transition", "easing", "curve", "animation"]
+                    settingKey: "wallpaperTransitionEasing"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperTransitionEasing"]
+                    visible: SessionData.wallpaperTransition !== "none"
+                    text: I18n.tr("Transition easing")
+                    options: [I18n.tr("In-Out Cubic"), I18n.tr("Linear"), I18n.tr("Out Cubic"), I18n.tr("Out Expo"), I18n.tr("In-Out Sine"), I18n.tr("Out Back")]
+                    currentValue: {
+                        const values = ["inOutCubic", "linear", "outCubic", "outExpo", "inOutSine", "outBack"];
+                        const idx = Math.max(0, values.indexOf(SessionData.wallpaperTransitionEasing));
+                        return options[idx];
+                    }
+                    onValueChanged: value => {
+                        const values = ["inOutCubic", "linear", "outCubic", "outExpo", "inOutSine", "outBack"];
+                        const idx = options.indexOf(value);
+                        if (idx >= 0)
+                            SessionData.set("wallpaperTransitionEasing", values[idx]);
+                    }
+                }
+
+                SettingsDropdownRow {
+                    tab: "wallpaper"
+                    tags: ["transition", "wipe", "direction", "left", "right", "up", "down"]
+                    settingKey: "wallpaperWipeDirection"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperWipeDirection"]
+                    visible: SessionData.wallpaperTransition === "wipe" || SessionData.wallpaperTransition === "random"
+                    text: I18n.tr("Wipe direction")
+                    options: [I18n.tr("Random", "wallpaper transition option"), I18n.tr("Left"), I18n.tr("Right"), I18n.tr("Up"), I18n.tr("Down")]
+                    currentValue: {
+                        const values = ["random", "left", "right", "up", "down"];
+                        const idx = Math.max(0, values.indexOf(SessionData.wallpaperWipeDirection));
+                        return options[idx];
+                    }
+                    onValueChanged: value => {
+                        const values = ["random", "left", "right", "up", "down"];
+                        const idx = options.indexOf(value);
+                        if (idx >= 0)
+                            SessionData.set("wallpaperWipeDirection", values[idx]);
+                    }
+                }
+
+                SettingsDropdownRow {
+                    tab: "wallpaper"
+                    tags: ["transition", "origin", "center", "corner", "disc", "portal", "pixelate"]
+                    settingKey: "wallpaperTransitionOrigin"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperTransitionOrigin"]
+                    visible: ["disc", "portal", "pixelate", "random"].includes(SessionData.wallpaperTransition)
+                    text: I18n.tr("Transition origin")
+                    options: [I18n.tr("Random", "wallpaper transition option"), I18n.tr("Center"), I18n.tr("Top Left"), I18n.tr("Top Right"), I18n.tr("Bottom Left"), I18n.tr("Bottom Right")]
+                    currentValue: {
+                        const values = ["random", "center", "topLeft", "topRight", "bottomLeft", "bottomRight"];
+                        const idx = Math.max(0, values.indexOf(SessionData.wallpaperTransitionOrigin));
+                        return options[idx];
+                    }
+                    onValueChanged: value => {
+                        const values = ["random", "center", "topLeft", "topRight", "bottomLeft", "bottomRight"];
+                        const idx = options.indexOf(value);
+                        if (idx >= 0)
+                            SessionData.set("wallpaperTransitionOrigin", values[idx]);
+                    }
+                }
+
+                SettingsSliderRow {
+                    tab: "wallpaper"
+                    tags: ["wallpaper", "dim", "darken", "brightness", "overlay"]
+                    settingKey: "wallpaperDim"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperDim"]
+                    text: I18n.tr("Dim wallpaper")
+                    minimum: 0
+                    maximum: 80
+                    step: 1
+                    unit: "%"
+                    value: SessionData.wallpaperDim
+                    onSliderValueChanged: v => SessionData.set("wallpaperDim", v)
+                }
+
+                SettingsDropdownRow {
+                    tab: "wallpaper"
+                    tags: ["wallpaper", "tint", "color", "overlay", "theme"]
+                    settingKey: "wallpaperTintMode"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperTintMode"]
+                    text: I18n.tr("Color tint")
+                    options: [I18n.tr("None"), I18n.tr("Primary"), I18n.tr("Secondary"), I18n.tr("Surface")]
+                    currentValue: {
+                        const values = ["none", "primary", "secondary", "surface"];
+                        const idx = Math.max(0, values.indexOf(SessionData.wallpaperTintMode));
+                        return options[idx];
+                    }
+                    onValueChanged: value => {
+                        const values = ["none", "primary", "secondary", "surface"];
+                        const idx = options.indexOf(value);
+                        if (idx >= 0)
+                            SessionData.set("wallpaperTintMode", values[idx]);
+                    }
+                }
+
+                SettingsSliderRow {
+                    tab: "wallpaper"
+                    tags: ["wallpaper", "tint", "strength", "opacity", "overlay"]
+                    settingKey: "wallpaperTintStrength"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperTintStrength"]
+                    visible: SessionData.wallpaperTintMode !== "none"
+                    text: I18n.tr("Tint strength")
+                    minimum: 0
+                    maximum: 60
+                    step: 1
+                    unit: "%"
+                    value: SessionData.wallpaperTintStrength
+                    onSliderValueChanged: v => SessionData.set("wallpaperTintStrength", v)
+                }
+
+                SettingsSliderRow {
+                    tab: "wallpaper"
+                    tags: ["wallpaper", "vignette", "edges", "shadow", "overlay"]
+                    settingKey: "wallpaperVignette"
+                    resetStore: SessionData
+                    resetKeys: ["wallpaperVignette"]
+                    text: I18n.tr("Vignette")
+                    minimum: 0
+                    maximum: 80
+                    step: 1
+                    unit: "%"
+                    value: SessionData.wallpaperVignette
+                    onSliderValueChanged: v => SessionData.set("wallpaperVignette", v)
+                }
+
                 SettingsRow {
                     visible: SessionData.wallpaperTransition === "random"
                     body: Column {

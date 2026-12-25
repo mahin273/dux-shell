@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Shapes
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
@@ -870,7 +871,10 @@ Variants {
                     return;
                 }
 
-                root.transitionParams = WallpaperTransitions.params(root.actualTransitionType);
+                root.transitionParams = WallpaperTransitions.params(root.actualTransitionType, {
+                    wipeDirection: SessionData.wallpaperWipeDirection,
+                    origin: SessionData.wallpaperTransitionOrigin
+                });
                 positionFreezeTimer.stop();
                 root._positionDirty = false;
 
@@ -1200,7 +1204,7 @@ Variants {
                 from: 0.0
                 to: 1.0
                 duration: root.actualTransitionType === "none" ? 0 : SessionData.wallpaperTransitionDuration
-                easing.type: Easing.InOutCubic
+                easing.type: Easing[WallpaperTransitions.easingKey(SessionData.wallpaperTransitionEasing)] ?? Easing.InOutCubic
                 onFinished: {
                     if (!nextWallpaper.source.toString() || nextWallpaper.status === Image.Error) {
                         root.finishTransition();
@@ -1257,6 +1261,83 @@ Variants {
                     property: "shouldPlay"
                     value: root.videoShouldPlay
                     when: videoLoader.item !== null
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                visible: opacity > 0
+                color: Theme.scrimColor
+                opacity: Math.max(0, Math.min(0.8, SessionData.wallpaperDim / 100))
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                visible: SessionData.wallpaperTintMode !== "none" && opacity > 0
+                color: {
+                    switch (SessionData.wallpaperTintMode) {
+                    case "primary":
+                        return Theme.primary;
+                    case "secondary":
+                        return Theme.secondary;
+                    case "surface":
+                        return Theme.surface;
+                    default:
+                        return "transparent";
+                    }
+                }
+                opacity: Math.max(0, Math.min(0.6, SessionData.wallpaperTintStrength / 100))
+            }
+
+            Loader {
+                anchors.fill: parent
+                active: SessionData.wallpaperVignette > 0
+                sourceComponent: Shape {
+                    id: vignetteShape
+                    anchors.fill: parent
+
+                    ShapePath {
+                        strokeWidth: 0
+                        strokeColor: "transparent"
+                        fillGradient: RadialGradient {
+                            centerX: vignetteShape.width / 2
+                            centerY: vignetteShape.height / 2
+                            focalX: centerX
+                            focalY: centerY
+                            centerRadius: Math.hypot(vignetteShape.width, vignetteShape.height) * 0.52
+
+                            GradientStop {
+                                position: 0.0
+                                color: "transparent"
+                            }
+                            GradientStop {
+                                position: 0.55
+                                color: "transparent"
+                            }
+                            GradientStop {
+                                position: 1.0
+                                color: Theme.withAlpha(Theme.scrimColor, Math.max(0, Math.min(0.85, SessionData.wallpaperVignette / 100)))
+                            }
+                        }
+                        startX: 0
+                        startY: 0
+                        PathLine {
+                            x: vignetteShape.width
+                            y: 0
+                        }
+                        PathLine {
+                            x: vignetteShape.width
+                            y: vignetteShape.height
+                        }
+                        PathLine {
+                            x: 0
+                            y: vignetteShape.height
+                        }
+                        PathLine {
+                            x: 0
+                            y: 0
+                        }
+                    }
                 }
             }
 

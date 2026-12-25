@@ -73,6 +73,27 @@ var LOCAL_SPEC = {
     wallpaperTransitionDuration: {
         def: 1000
     },
+    wallpaperTransitionEasing: {
+        def: "inOutCubic"
+    },
+    wallpaperWipeDirection: {
+        def: "random"
+    },
+    wallpaperTransitionOrigin: {
+        def: "random"
+    },
+    wallpaperDim: {
+        def: 0
+    },
+    wallpaperTintMode: {
+        def: "none"
+    },
+    wallpaperTintStrength: {
+        def: 15
+    },
+    wallpaperVignette: {
+        def: 0
+    },
     includedTransitions: {
         def: Transitions.NAMES.filter(t => t !== "none")
     },

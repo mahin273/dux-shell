@@ -220,6 +220,13 @@ Singleton {
 
     property string wallpaperTransition: "fade"
     property int wallpaperTransitionDuration: 1000
+    property string wallpaperTransitionEasing: "inOutCubic"
+    property string wallpaperWipeDirection: "random"
+    property string wallpaperTransitionOrigin: "random"
+    property int wallpaperDim: 0
+    property string wallpaperTintMode: "none"
+    property int wallpaperTintStrength: 15
+    property int wallpaperVignette: 0
     readonly property var availableWallpaperTransitions: Transitions.NAMES
     function transitionLabel(t) {
         switch (t) {
