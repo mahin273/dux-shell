@@ -1,26 +1,46 @@
-# Dux Modular Shell
+# Dux Modular Shell (Fork)
 
 <div align="center">
-  <a href="https://duxlabs.dev">
+  <a href="https://github.com/mahin273/dux-shell">
     <img src="assets/duxlogo.svg" alt="Dux Modular Shell" width="200">
   </a>
 
-### A modern desktop shell for Wayland
+### A modern desktop shell for Wayland — customized fork
 
-Built with [Quickshell](https://quickshell.org/) and [Go](https://go.dev/), running on [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime)
+Fork of [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell), built with [Quickshell](https://quickshell.org/) and [Go](https://go.dev/), running on [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime)
 
+[![Upstream](https://img.shields.io/badge/upstream-duxlabs--dev%2Fdux--shell-9ccbfb?style=for-the-badge&labelColor=101418)](https://github.com/duxlabs-dev/dux-shell)
+[![GitHub stars](https://img.shields.io/github/stars/mahin273/dux-shell?style=for-the-badge&labelColor=101418&color=ffd700)](https://github.com/mahin273/dux-shell/stargazers)
+[![GitHub License](https://img.shields.io/github/license/mahin273/dux-shell?style=for-the-badge&labelColor=101418&color=b9c8da)](https://github.com/mahin273/dux-shell/blob/master/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-duxlabs.dev-9ccbfb?style=for-the-badge&labelColor=101418)](https://duxlabs.dev/docs)
-[![GitHub stars](https://img.shields.io/github/stars/duxlabs-dev/dux-shell?style=for-the-badge&labelColor=101418&color=ffd700)](https://github.com/duxlabs-dev/dux-shell/stargazers)
-[![GitHub License](https://img.shields.io/github/license/duxlabs-dev/dux-shell?style=for-the-badge&labelColor=101418&color=b9c8da)](https://github.com/duxlabs-dev/dux-shell/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/duxlabs-dev/dux-shell?style=for-the-badge&labelColor=101418&color=9ccbfb)](https://github.com/duxlabs-dev/dux-shell/releases)
-[![Arch version](https://img.shields.io/archlinux/v/extra/x86_64/dux-shell?style=for-the-badge&labelColor=101418&color=9ccbfb)](https://archlinux.org/packages/extra/x86_64/dux-shell/)
-[![AUR version (git)](<https://img.shields.io/aur/version/dux-shell-git?style=for-the-badge&labelColor=101418&color=9ccbfb&label=AUR%20(git)>)](https://aur.archlinux.org/packages/dux-shell-git)
-[![Ko-Fi donate](https://img.shields.io/badge/donate-kofi?style=for-the-badge&logo=ko-fi&logoColor=ffffff&label=ko-fi&labelColor=101418&color=f16061&link=https%3A%2F%2Fko-fi.com%2Fduxlabs)](https://ko-fi.com/duxlabs)
-[![Discord](https://img.shields.io/discord/1387519366651842574?style=for-the-badge&labelColor=101418&color=9ccbfb&label=Discord)](https://discord.gg/ppWTpKmPgT)
 
 </div>
 
+> **Note:** This is a personal fork of [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell) with additional customization options inspired by [end-4](https://github.com/end-4/dots-hyprland), [HyDE](https://github.com/HyDE-Project/HyDE), and [Caelestia](https://github.com/caelestia-dots/shell). For upstream releases, support, and official packages, visit the [upstream repository](https://github.com/duxlabs-dev/dux-shell).
+
 Dux Modular Shell (DMS) is a complete desktop shell for [niri](https://github.com/YaLTeR/niri), [Hyprland](https://hyprland.org/), [MangoWC](https://github.com/DreamMaoMao/mangowc), [Sway](https://swaywm.org), [labwc](https://labwc.github.io/), [Scroll](https://github.com/dawsers/scroll), [Miracle WM](https://github.com/miracle-wm-org/miracle-wm), and other Wayland compositors. It replaces waybar, swaylock, swayidle, mako, fuzzel, polkit, and everything else you'd normally stitch together to make a desktop.
+
+## Fork Customizations
+
+Additional options added on top of upstream DMS (all using existing shell services and `Theme` tokens with no extra background processes or timers):
+
+- **Workspace Switcher Numeral Styles** — Format workspace indices as Arabic (`1, 2, 3`), Roman (`I, II, III`), Kanji (`一, 二, 三`), Bengali (`১, ২, ৩`), Greek (`α, β, γ`), or custom comma/space-separated symbols.
+- **Wallpaper Overlay Effects** — Configurable wallpaper dim darkness, theme color tint (`primary`, `secondary`, `surface`) with strength slider, and a radial edge vignette loaded only when enabled.
+- **Wallpaper Transition Controls** — Deterministic wipe direction (`random`, `left`, `right`, `up`, `down`), disc/portal/pixelate origin (`random`, `center`, or corners), and selectable transition easing curve (`inOutCubic`, `linear`, `outCubic`, `outExpo`, `inOutSine`, `outBack`).
+- **Bar Pill Radius & Section Dividers** — Per-bar pill corner radius override (`0–32 px` or follow theme) and optional `line` or `dot` dividers between horizontal and vertical bar sections.
+- **Built-in Desktop Media Widget** — Now Playing desktop widget reusing `MprisController` and `TrackArtService` with `card`, `compact`, and `minimal` styles, album art, artist, progress bar, playback controls, and optional auto-hide when idle.
+- **Built-in Desktop Weather Widget** — Desktop weather widget reusing `WeatherService` and `SettingsData.useFahrenheit` with `card`, `compact`, and `minimal` styles and toggles for condition, city, humidity, and wind.
+
+### Using This Fork
+
+Clone with submodules and run from source:
+
+```bash
+git clone --recurse-submodules https://github.com/mahin273/dux-shell.git
+cd dux-shell
+cd core && make
+cd .. && ./core/bin/dms qs -p quickshell/
+```
 
 ## Repository Structure
 
@@ -181,7 +201,7 @@ dms qs -p quickshell/
 
 ```nix
 {
-  inputs.dms.url = "github:duxlabs-dev/dux-shell";
+  inputs.dms.url = "github:mahin273/dux-shell";
 
   # Use in home-manager or NixOS configuration
   imports = [ inputs.dms.homeModules.dank-material-shell ];
@@ -199,16 +219,14 @@ Contributions welcome. Bug fixes, widgets, features, translation, documentation 
 
 ## Credits
 
+- [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell) - Upstream Dux Modular Shell
 - [quickshell](https://quickshell.org/) - Shell framework
 - [niri](https://github.com/YaLTeR/niri) - Scrolling window manager
 - [Ly-sec](http://github.com/ly-sec) - Wallpaper effects from [Noctalia](https://github.com/noctalia-dev/noctalia-shell)
 - [soramanew](https://github.com/soramanew) - [Caelestia](https://github.com/caelestia-dots/shell) inspiration
 - [end-4](https://github.com/end-4) - [dots-hyprland](https://github.com/end-4/dots-hyprland) inspiration
+- [HyDE Project](https://github.com/HyDE-Project/HyDE) - Additional customization inspiration
 - [Reverier-Xu](https://github.com/Reverier-Xu) - [Ori-fcitx5](https://github.com/Reverier-Xu/Ori-fcitx5) inspiration for Fcitx5 theme
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=duxlabs-dev/dux-shell&type=Date&legend=top-left)](https://www.star-history.com/#duxlabs-dev/dux-shell&Date)
 
 ## License
 
