@@ -94,6 +94,46 @@ Column {
             onToggled: checked => root.page.set("showWorkspaceIndex", checked)
         }
 
+        SettingsDropdownRow {
+            resetStore: root.page
+            resetKeys: ["workspaceLabelStyle"]
+            visible: root.page.value("showWorkspaceIndex")
+            tags: ["workspace", "numeral", "roman", "kanji", "bengali", "greek", "symbols", "label", "style"]
+            text: I18n.tr("Index style")
+            options: [
+                I18n.tr("Arabic (1, 2, 3)"),
+                I18n.tr("Roman (I, II, III)"),
+                I18n.tr("Kanji (一, 二, 三)"),
+                I18n.tr("Bengali (১, ২, ৩)"),
+                I18n.tr("Greek (α, β, γ)"),
+                I18n.tr("Custom symbols")
+            ]
+            currentValue: {
+                const values = ["arabic", "roman", "kanji", "bengali", "greek", "custom"];
+                const idx = Math.max(0, values.indexOf(root.page.value("workspaceLabelStyle") ?? "arabic"));
+                return options[idx];
+            }
+            onValueChanged: value => {
+                const values = ["arabic", "roman", "kanji", "bengali", "greek", "custom"];
+                const idx = options.indexOf(value);
+                if (idx >= 0)
+                    root.page.set("workspaceLabelStyle", values[idx]);
+            }
+        }
+
+        SettingsTextFieldRow {
+            resetStore: root.page
+            resetKeys: ["workspaceCustomSymbols"]
+            visible: root.page.value("showWorkspaceIndex") && (root.page.value("workspaceLabelStyle") ?? "arabic") === "custom"
+            tags: ["workspace", "custom", "symbols", "icons", "label"]
+            text: I18n.tr("Custom symbols")
+            description: I18n.tr("Comma or space separated symbols for workspaces 1, 2, 3…")
+            placeholderText: "一, 二, 三, 四, 五"
+            value: root.page.value("workspaceCustomSymbols") ?? ""
+            onEditingFinished: val => root.page.set("workspaceCustomSymbols", val)
+            onAccepted: val => root.page.set("workspaceCustomSymbols", val)
+        }
+
         SettingsToggleRow {
             text: I18n.tr("Names", "toggle to show workspace names")
             checked: root.page.value("showWorkspaceName")

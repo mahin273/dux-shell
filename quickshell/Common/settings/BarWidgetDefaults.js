@@ -119,6 +119,8 @@ var DEFAULTS = {
         workspaceIndicatorRoundness: -1,
         workspaceIndicatorCompact: false,
         showWorkspaceIndex: false,
+        workspaceLabelStyle: "arabic",
+        workspaceCustomSymbols: "",
         showWorkspaceName: false,
         showWorkspacePadding: false,
         workspacePaddingCount: 3,

@@ -11,6 +11,7 @@ import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
 import qs.Widgets
 import "../../../DCommon/Common/WheelInput.js" as WheelInput
+import "../../../Common/WorkspaceLabelFormat.js" as WorkspaceLabelFormat
 
 BasePill {
     id: root
@@ -280,17 +281,21 @@ BasePill {
         workspaces.step(direction);
     }
 
+    function formatWorkspaceIndex(value) {
+        return WorkspaceLabelFormat.formatIndex(value, root.opt("workspaceLabelStyle"), root.opt("workspaceCustomSymbols"));
+    }
+
     function getWorkspaceIndexFallback(modelData, index) {
         if (root.useExtWorkspace)
-            return index + 1;
+            return formatWorkspaceIndex(index + 1);
         if (!root.useNativeWorkspaces)
-            return modelData - 1;
-        return modelData?.idx ?? modelData?.name ?? "";
+            return formatWorkspaceIndex(modelData - 1);
+        return formatWorkspaceIndex(modelData?.idx ?? modelData?.name ?? "");
     }
 
     function getWorkspaceIndex(modelData, index) {
         if (modelData?.placeholder === true)
-            return index + 1;
+            return formatWorkspaceIndex(index + 1);
 
         let workspaceName = "";
         if (root.opt("showWorkspaceName")) {
@@ -381,7 +386,7 @@ BasePill {
                             transform: Translate {
                                 y: root.labelDigitShift
                             }
-                            text: String(placeholderDelegate.index + 1)
+                            text: String(root.formatWorkspaceIndex(placeholderDelegate.index + 1))
                             font.pixelSize: root.labelSize
                             font.weight: placeholderDelegate.isActive ? Theme.fontWeightMedium : Theme.fontWeight
                             color: (root.linesStyle || (root.cardsStyle && !placeholderDelegate.isActive) || (root.expressiveStyle && !placeholderDelegate.isActive)) ? (placeholderDelegate.isActive ? Theme.primary : Theme.surfaceTextMedium) : (placeholderDelegate.isActive ? Theme.onPrimary : Theme.surfaceText)
