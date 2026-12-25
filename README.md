@@ -91,14 +91,16 @@ https://github.com/user-attachments/assets/d310418b-cc44-4ace-ac0d-2fc0c851291d
 ## Installation
 
 ```bash
-curl -fsSL https://install.duxlabs.dev | sh
+curl -fsSL https://raw.githubusercontent.com/mahin273/dux-shell/master/scripts/install.sh | sh
 ```
 
-One command installs DMS and all dependencies on Arch, Fedora, Debian, Ubuntu, openSUSE, or Gentoo.
+This clones (or updates) `mahin273/dux-shell` with submodules into `${XDG_DATA_HOME:-$HOME/.local/share}/dux-shell`, builds it (auto-detecting `libdux-qt-runtime.so.0` or embedding `dux-qt-runtime`), and installs it to `/usr/local`. Override `INSTALL_DIR`, `PREFIX`, `BRANCH`, `QTRUNTIME`, or `SKIP_INSTALL=1` via environment variables.
+
+> **Upstream installer (for dependencies or official upstream DMS):** `curl -fsSL https://install.duxlabs.dev | sh` installs upstream [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell), not this fork.
 
 **FreeBSD:** native support is included in-tree; see [distro/freebsd/README.md](distro/freebsd/README.md) for supported integrations and setup notes.
 
-**[Manual installation guide](https://duxlabs.dev/docs/dms/installation)**
+**[Upstream manual installation guide](https://duxlabs.dev/docs/dms/installation)**
 
 ## Features
 
