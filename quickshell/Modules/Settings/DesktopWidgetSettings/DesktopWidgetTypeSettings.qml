@@ -17,6 +17,10 @@ Loader {
             return clockSettings;
         case "systemMonitor":
             return systemMonitorSettings;
+        case "desktopMedia":
+            return mediaWidgetSettings;
+        case "desktopWeather":
+            return weatherWidgetSettings;
         case "lockAuth":
             return lockAuthSettings;
         case "lockNotifications":
@@ -47,6 +51,24 @@ Loader {
         id: systemMonitorSettings
 
         SystemMonitorSettings {
+            instanceId: root.instanceId
+            instanceData: root.instanceData
+        }
+    }
+
+    Component {
+        id: mediaWidgetSettings
+
+        MediaWidgetSettings {
+            instanceId: root.instanceId
+            instanceData: root.instanceData
+        }
+    }
+
+    Component {
+        id: weatherWidgetSettings
+
+        WeatherWidgetSettings {
             instanceId: root.instanceId
             instanceData: root.instanceData
         }

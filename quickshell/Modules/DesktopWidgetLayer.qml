@@ -17,7 +17,7 @@ Variants {
         for (const inst of instances) {
             if (!inst.enabled)
                 continue;
-            if (inst.widgetType === "desktopClock" || inst.widgetType === "systemMonitor")
+            if (inst.widgetType === "desktopClock" || inst.widgetType === "systemMonitor" || inst.widgetType === "desktopMedia" || inst.widgetType === "desktopWeather")
                 continue;
             pluginTypes.add(inst.widgetType);
         }
@@ -69,7 +69,7 @@ Variants {
             for (const inst of instances) {
                 if (!inst.enabled)
                     continue;
-                if (inst.widgetType === "desktopClock" || inst.widgetType === "systemMonitor")
+                if (inst.widgetType === "desktopClock" || inst.widgetType === "systemMonitor" || inst.widgetType === "desktopMedia" || inst.widgetType === "desktopWeather")
                     continue;
                 key += inst.widgetType + (comps[inst.widgetType] ? ":1" : ":0") + ",";
             }

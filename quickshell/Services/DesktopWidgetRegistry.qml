@@ -101,6 +101,36 @@ Singleton {
                 height: 480
             }
         });
+
+        registerWidget({
+            id: "desktopMedia",
+            name: I18n.tr("Media Player"),
+            icon: "music_note",
+            description: I18n.tr("Now playing card, compact pill, or minimal controls"),
+            type: "builtin",
+            component: "qs.Modules.BuiltinDesktopPlugins.DesktopMediaWidget",
+            settingsComponent: "qs.Modules.Settings.DesktopWidgetSettings.MediaWidgetSettings",
+            defaultConfig: getDefaultMediaConfig(),
+            defaultSize: {
+                width: 320,
+                height: 132
+            }
+        });
+
+        registerWidget({
+            id: "desktopWeather",
+            name: I18n.tr("Weather"),
+            icon: "partly_cloudy_day",
+            description: I18n.tr("Current weather card, compact pill, or minimal readout"),
+            type: "builtin",
+            component: "qs.Modules.BuiltinDesktopPlugins.DesktopWeatherWidget",
+            settingsComponent: "qs.Modules.Settings.DesktopWidgetSettings.WeatherWidgetSettings",
+            defaultConfig: getDefaultWeatherConfig(),
+            defaultSize: {
+                width: 260,
+                height: 140
+            }
+        });
     }
 
     function registerLockBuiltins() {
@@ -162,6 +192,36 @@ Singleton {
         });
     }
 
+    function getDefaultMediaConfig() {
+        return {
+            style: "card",
+            background: "card",
+            transparency: 0.85,
+            colorMode: "primary",
+            customColor: "#ffffff",
+            showAlbumArt: true,
+            showArtist: true,
+            showProgress: true,
+            showControls: true,
+            hideWhenIdle: false,
+            displayPreferences: ["all"]
+        };
+    }
+
+    function getDefaultWeatherConfig() {
+        return {
+            style: "card",
+            background: "card",
+            transparency: 0.85,
+            colorMode: "primary",
+            customColor: "#ffffff",
+            showCondition: true,
+            showCity: true,
+            showDetails: true,
+            displayPreferences: ["all"]
+        };
+    }
+
     function registerWidget(widgetDef) {
         if (!widgetDef?.id)
             return;
@@ -198,6 +258,10 @@ Singleton {
             return getDefaultClockConfig();
         case "systemMonitor":
             return getDefaultSystemMonitorConfig();
+        case "desktopMedia":
+            return getDefaultMediaConfig();
+        case "desktopWeather":
+            return getDefaultWeatherConfig();
         }
         return JSON.parse(JSON.stringify(widget.defaultConfig ?? {}));
     }

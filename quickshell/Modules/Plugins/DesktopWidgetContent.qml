@@ -22,6 +22,10 @@ Loader {
             return Qt.createComponent("../BuiltinDesktopPlugins/DesktopClockWidget.qml");
         case "systemMonitor":
             return Qt.createComponent("../BuiltinDesktopPlugins/SystemMonitorWidget.qml");
+        case "desktopMedia":
+            return Qt.createComponent("../BuiltinDesktopPlugins/DesktopMediaWidget.qml");
+        case "desktopWeather":
+            return Qt.createComponent("../BuiltinDesktopPlugins/DesktopWeatherWidget.qml");
         case "lockDate":
             return lockDateComponent;
         case "lockAuth":
